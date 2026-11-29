@@ -111,6 +111,7 @@ main{display:flex;flex-direction:column;min-height:calc(100vh - var(--nav-h) - 1
 .tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow)}
 .plate{padding:clamp(10px,1.2vw,16px)}
 .plate img{width:100%;height:auto;border-radius:8px}
+.plate img,.panel img,.casebox img{background:var(--soft)}
 .plate.tall img{width:auto;max-height:min(68vh,600px);margin-inline:auto}
 .plate.fit img{width:auto;max-height:min(52vh,480px);margin-inline:auto}
 .plate.fit.q img{width:100%;max-height:none}
@@ -445,6 +446,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <meta property="og:url" content="https://beita6969.github.io/BaseRSI/">
 <meta property="og:image" content="https://beita6969.github.io/BaseRSI/assets/film-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/film-poster.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFFFFF'/%3E%3Crect x='7' y='7.5' width='18' height='4.4' rx='1.6' fill='%234A86BE'/%3E%3Crect x='7' y='13.8' width='18' height='4.4' rx='1.6' fill='%238A78C8'/%3E%3Crect x='7' y='20.1' width='18' height='4.4' rx='1.6' fill='%23D9647A'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -547,8 +550,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       <p class="cap">The running example of the paper's figures.</p>
     </div>
     <figure class="tile plate tall">
-      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/fig1-teaser.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
-      <img class="zoomable" src="assets/fig1-teaser.webp" width="3000" height="2456" alt="Figure 1 of the paper: the base model, the outer loop that evolves the harness, the harness, and the inner loop that internalizes it into a few neurons">
+      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/full/fig1-teaser.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
+      <img class="zoomable" src="assets/fig1-teaser.webp" data-full="assets/full/fig1-teaser.webp" width="1500" height="1228" alt="Figure 1 of the paper: the base model, the outer loop that evolves the harness, the harness, and the inner loop that internalizes it into a few neurons">
     </figure>
   </div>
 </section>
@@ -567,8 +570,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       <li class="tile"><small>Weight editing<i>iii</i></small><strong><svg class="ic"><use href="#i-x"/></svg>Imprecise edits</strong><p>Site and strength follow a preset rule, so edits miss part of their target.</p></li>
     </ul>
     <figure class="tile plate wide">
-      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/fig2-paradigm.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
-      <div class="scroll"><img class="zoomable" src="assets/fig2-paradigm.webp" width="4400" height="1444" alt="Figure 2 of the paper: harness evolution, model–harness co-evolution, weight editing, and BaseRSI side by side" loading="lazy"></div>
+      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/full/fig2-paradigm.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
+      <div class="scroll"><img class="zoomable" src="assets/fig2-paradigm.webp" data-full="assets/full/fig2-paradigm.webp" width="2600" height="853" alt="Figure 2 of the paper: harness evolution, model–harness co-evolution, weight editing, and BaseRSI side by side" loading="lazy" decoding="async"></div>
     </figure>
   </div>
 </section>
@@ -582,14 +585,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   </div>
   <div class="stack">
     <div class="steps">
-      <article class="tile step o"><img src="assets/step-propose.webp" width="286" height="560" alt="" loading="lazy"><div><small>Outer loop · 1</small><h4>Propose</h4><p>The model reads its own failures and writes candidate entries: a procedure, a setting, a finer view.</p></div></article>
-      <article class="tile step o"><img src="assets/step-accept.webp" width="382" height="560" alt="" loading="lazy"><div><small>Outer loop · 2</small><h4>Accept</h4><p>An entry is kept only when its gain stays significant with any one benchmark left out.</p></div></article>
-      <article class="tile step i"><img src="assets/step-regap.webp" width="398" height="560" alt="" loading="lazy"><div><small>Inner loop · 3</small><h4>Read the gap</h4><p>With the entry the model is the teacher, without it the student. ReGap reads what the entry adds at every block.</p></div></article>
-      <article class="tile step i"><img src="assets/step-rekey.webp" width="374" height="560" alt="" loading="lazy"><div><small>Inner loop · 4</small><h4>Write the key</h4><p>ReKey writes the gap into a few key–value neurons per block. The entry leaves the request.</p></div></article>
+      <article class="tile step o"><img src="assets/step-propose.webp" width="286" height="560" alt="" loading="lazy" decoding="async"><div><small>Outer loop · 1</small><h4>Propose</h4><p>The model reads its own failures and writes candidate entries: a procedure, a setting, a finer view.</p></div></article>
+      <article class="tile step o"><img src="assets/step-accept.webp" width="382" height="560" alt="" loading="lazy" decoding="async"><div><small>Outer loop · 2</small><h4>Accept</h4><p>An entry is kept only when its gain stays significant with any one benchmark left out.</p></div></article>
+      <article class="tile step i"><img src="assets/step-regap.webp" width="398" height="560" alt="" loading="lazy" decoding="async"><div><small>Inner loop · 3</small><h4>Read the gap</h4><p>With the entry the model is the teacher, without it the student. ReGap reads what the entry adds at every block.</p></div></article>
+      <article class="tile step i"><img src="assets/step-rekey.webp" width="374" height="560" alt="" loading="lazy" decoding="async"><div><small>Inner loop · 4</small><h4>Write the key</h4><p>ReKey writes the gap into a few key–value neurons per block. The entry leaves the request.</p></div></article>
     </div>
     <figure class="tile plate wide">
-      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/fig3-loops.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
-      <div class="scroll"><img class="zoomable" src="assets/fig3-loops.webp" width="4400" height="1143" alt="Top panel of Figure 3: the outer loop proposes and accepts entries, the inner loop turns an accepted entry into a weight edit, generation by generation" loading="lazy"></div>
+      <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/full/fig3-loops.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
+      <div class="scroll"><img class="zoomable" src="assets/fig3-loops.webp" data-full="assets/full/fig3-loops.webp" width="2600" height="675" alt="Top panel of Figure 3: the outer loop proposes and accepts entries, the inner loop turns an accepted entry into a weight edit, generation by generation" loading="lazy" decoding="async"></div>
     </figure>
   </div>
 </section>
@@ -606,8 +609,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
     </ul>
   </div>
   <figure class="tile plate wide fit2" style="margin-top:clamp(14px,1.8vw,20px)">
-    <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/fig3-regap.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
-    <div class="scroll"><img class="zoomable" src="assets/fig3-regap.webp" width="2625" height="1226" alt="ReGap panel of Figure 3: paired replay with and without the entry gives the gap of each block, a high-dimensional signal kept as a low-dimensional update" loading="lazy"></div>
+    <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/full/fig3-regap.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
+    <div class="scroll"><img class="zoomable" src="assets/fig3-regap.webp" data-full="assets/full/fig3-regap.webp" width="2200" height="1028" alt="ReGap panel of Figure 3: paired replay with and without the entry gives the gap of each block, a high-dimensional signal kept as a low-dimensional update" loading="lazy" decoding="async"></div>
   </figure>
 </section>
 
@@ -615,7 +618,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <section class="view bl" data-route="method-rekey" data-ch="method" data-label="ReKey">
   <div class="ph"><span class="eyebrow">Method</span></div>
   <div class="cols c3 top">
-    <div><h1 class="t">ReKey</h1><p class="sub">Where, what and how strongly an entry is written.</p><button class="linkbtn" type="button" data-zoom="assets/fig3-framework.webp"><svg class="ic"><use href="#i-zoom"/></svg>Open the full framework figure</button></div>
+    <div><h1 class="t">ReKey</h1><p class="sub">Where, what and how strongly an entry is written.</p><button class="linkbtn" type="button" data-zoom="assets/full/fig3-framework.webp"><svg class="ic"><use href="#i-zoom"/></svg>Open the full framework figure</button></div>
     <ul class="ticks rose two" style="margin-top:.2rem;grid-column:2/-1">
       <li><span><b>Site.</b> A procedure goes to MLP neurons; a finer view goes to the patch embedding.</span></li>
       <li><span><b>Reading.</b> Teacher-forced forward passes label every block with its gap.</span></li>
@@ -624,8 +627,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
     </ul>
   </div>
   <figure class="tile plate wide fit2" style="margin-top:clamp(14px,1.8vw,20px)">
-    <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/fig3-rekey.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
-    <div class="scroll"><img class="zoomable" src="assets/fig3-rekey.webp" width="2775" height="1228" alt="ReKey panel of Figure 3: site, reading, writing and strength of an edit, and edits adding up in one checkpoint" loading="lazy"></div>
+    <button class="zoom" type="button" aria-label="Enlarge figure" data-zoom="assets/full/fig3-rekey.webp"><svg class="ic"><use href="#i-zoom"/></svg></button>
+    <div class="scroll"><img class="zoomable" src="assets/fig3-rekey.webp" data-full="assets/full/fig3-rekey.webp" width="2200" height="974" alt="ReKey panel of Figure 3: site, reading, writing and strength of an edit, and edits adding up in one checkpoint" loading="lazy" decoding="async"></div>
   </figure>
 </section>
 
@@ -676,9 +679,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       </ol>
     </div>
     <div class="grid2">
-      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/other-base-models.webp" width="1800" height="1800" alt="Paper figure: gain of BaseRSI per benchmark on four base models" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/cost-to-improve.webp" width="1800" height="1800" alt="Paper figure: GPU hours and API tokens spent by each method to improve the base model" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/cost-per-question.webp" width="1800" height="1800" alt="Paper figure: tokens per question against in-distribution accuracy" loading="lazy"></figure>
+      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/other-base-models.webp" data-full="assets/full/panels/other-base-models.webp" width="820" height="820" alt="Paper figure: gain of BaseRSI per benchmark on four base models" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/cost-to-improve.webp" data-full="assets/full/panels/cost-to-improve.webp" width="820" height="820" alt="Paper figure: GPU hours and API tokens spent by each method to improve the base model" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/cost-per-question.webp" data-full="assets/full/panels/cost-per-question.webp" width="820" height="820" alt="Paper figure: tokens per question against in-distribution accuracy" loading="lazy" decoding="async"></figure>
       <div class="tile facts">
         <div><strong>0.23%</strong><b>Of the weights rewritten</b><span>Plus the patch embedding. Every other weight stays bit-identical.</span></div>
         <div><strong>0</strong><b>API tokens</b><span>The harness methods spend 0.14 M to 34 M input tokens.</span></div>
@@ -703,10 +706,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       </ol>
     </div>
     <div class="grid2">
-      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/request-vs-weights.webp" width="1800" height="1800" alt="Paper figure 4a: gain over the base model per benchmark, harness in request against BaseRSI" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/edits-compose.webp" width="1800" height="1800" alt="Paper figure 4b: gains of the view edit, the procedure edit and both" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/rounds.webp" width="1800" height="1800" alt="Paper figure 4c: restoration and accuracy by round of the inner loop" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/distribution-shift.webp" width="1800" height="1800" alt="Paper figure 4d: restoration of each round's edit by response group" loading="lazy"></figure>
+      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/request-vs-weights.webp" data-full="assets/full/panels/request-vs-weights.webp" width="820" height="820" alt="Paper figure 4a: gain over the base model per benchmark, harness in request against BaseRSI" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/edits-compose.webp" data-full="assets/full/panels/edits-compose.webp" width="820" height="820" alt="Paper figure 4b: gains of the view edit, the procedure edit and both" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/rounds.webp" data-full="assets/full/panels/rounds.webp" width="820" height="820" alt="Paper figure 4c: restoration and accuracy by round of the inner loop" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/distribution-shift.webp" data-full="assets/full/panels/distribution-shift.webp" width="820" height="820" alt="Paper figure 4d: restoration of each round's edit by response group" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -726,10 +729,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       </ol>
     </div>
     <div class="grid2">
-      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/output-vs-blocks.webp" width="1800" height="1800" alt="Paper figure 5c: gain of output distillation against gain of ReGap per benchmark" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/along-the-gap.webp" width="1800" height="1800" alt="Paper figure 5d: divergence from the teacher after a step along the gap and along other directions" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/every-block.webp" width="1800" height="1800" alt="Paper figure 5e: divergence removed per block and cumulatively" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/following-steps.webp" width="1800" height="1800" alt="Paper figure 4g: share of responses that follow the steps of the entry" loading="lazy"></figure>
+      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/output-vs-blocks.webp" data-full="assets/full/panels/output-vs-blocks.webp" width="820" height="820" alt="Paper figure 5c: gain of output distillation against gain of ReGap per benchmark" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/along-the-gap.webp" data-full="assets/full/panels/along-the-gap.webp" width="820" height="820" alt="Paper figure 5d: divergence from the teacher after a step along the gap and along other directions" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/every-block.webp" data-full="assets/full/panels/every-block.webp" width="820" height="820" alt="Paper figure 5e: divergence removed per block and cumulatively" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/following-steps.webp" data-full="assets/full/panels/following-steps.webp" width="820" height="820" alt="Paper figure 4g: share of responses that follow the steps of the entry" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -749,10 +752,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       </ol>
     </div>
     <div class="grid2">
-      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/preset-vs-measured.webp" width="1800" height="1800" alt="Paper figure 4f: in-scope accuracy with a preset choice against the measured edit" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/strength.webp" width="1800" height="1800" alt="Paper figure 5f: divergence and in-scope accuracy against the step of the edit" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/rank.webp" width="1800" height="1800" alt="Paper appendix figure: restoration against the rank of the readout" loading="lazy"></figure>
-      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/steps-in-thinking.webp" width="1800" height="1800" alt="Paper appendix figure: share of responses quoting the steps against the strength of the edit" loading="lazy"></figure>
+      <figure class="tile panel"><i class="tag">A</i><img class="zoomable" src="assets/panels/preset-vs-measured.webp" data-full="assets/full/panels/preset-vs-measured.webp" width="820" height="820" alt="Paper figure 4f: in-scope accuracy with a preset choice against the measured edit" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">B</i><img class="zoomable" src="assets/panels/strength.webp" data-full="assets/full/panels/strength.webp" width="820" height="820" alt="Paper figure 5f: divergence and in-scope accuracy against the step of the edit" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">C</i><img class="zoomable" src="assets/panels/rank.webp" data-full="assets/full/panels/rank.webp" width="820" height="820" alt="Paper appendix figure: restoration against the rank of the readout" loading="lazy" decoding="async"></figure>
+      <figure class="tile panel"><i class="tag">D</i><img class="zoomable" src="assets/panels/steps-in-thinking.webp" data-full="assets/full/panels/steps-in-thinking.webp" width="820" height="820" alt="Paper appendix figure: share of responses quoting the steps against the strength of the edit" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -784,8 +787,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   </div>
   <div class="tile casebox">
     <button class="zoom" type="button" aria-label="Enlarge card" id="caseZoom"><svg class="ic"><use href="#i-zoom"/></svg></button>
-    <img class="zoomable" id="caseImg" src="assets/cases/audi.webp" width="2160" height="1050" alt="Case Rings: the question, what the model sees before and after the view edit, and the answers of every run of every method" loading="lazy">
-    <img class="zoomable" id="caseQuote" src="assets/cases/audi-quote.webp" width="2160" height="557" alt="Case Rings: what the base model, the view edit and BaseRSI write in their own thinking" loading="lazy">
+    <img class="zoomable" id="caseImg" src="assets/cases/audi.webp" data-full="assets/full/cases/audi.webp" width="1700" height="826" alt="Case Rings: the question, what the model sees before and after the view edit, and the answers of every run of every method" loading="lazy" decoding="async">
+    <img class="zoomable" id="caseQuote" src="assets/cases/audi-quote.webp" width="2160" height="557" alt="Case Rings: what the base model, the view edit and BaseRSI write in their own thinking" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -1037,16 +1040,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
       var b=el('button','',c[1]+(c[2]?'<small>'+c[2]+'</small>':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i?'false':'true');
       b.addEventListener('click',function(){go(i)});tabs.appendChild(b);
     });
-    function swap(node,src,alt,i){var pre=new Image();node.style.opacity=.35;pre.onload=pre.onerror=function(){if(cur!==i)return;node.src=src;node.alt=alt;node.style.opacity=1};pre.src=src}
+    function swap(node,src,alt,i,full){var pre=new Image();node.style.opacity=.35;pre.onload=pre.onerror=function(){if(cur!==i)return;node.src=src;node.alt=alt;if(full)node.setAttribute('data-full',full);node.style.opacity=1};pre.src=src}
     function go(i){
       i=(i+CASES.length)%CASES.length;if(i===cur)return;cur=i;
       $$('button',tabs).forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});cnt.textContent=(i+1)+' / '+CASES.length;
       var id=CASES[i][0],nm=CASES[i][1];
-      swap(img,'assets/cases/'+id+'.webp','Case '+nm+': the question, what the model sees before and after the view edit, and the answers of every run of every method',i);
+      swap(img,'assets/cases/'+id+'.webp','Case '+nm+': the question, what the model sees before and after the view edit, and the answers of every run of every method',i,'assets/full/cases/'+id+'.webp');
       swap(qt,'assets/cases/'+id+'-quote.webp','Case '+nm+': what the base model, the view edit and BaseRSI write in their own thinking',i);
     }
     $('#casePrev').addEventListener('click',function(){go(cur-1)});$('#caseNext').addEventListener('click',function(){go(cur+1)});
-    $('#caseZoom').addEventListener('click',function(e){e.stopPropagation();openLb(img.currentSrc||img.src,img.alt,this)});
+    $('#caseZoom').addEventListener('click',function(e){e.stopPropagation();openLb(img.getAttribute('data-full')||img.currentSrc||img.src,img.alt,this)});
     tabs.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
   })();
 
@@ -1058,7 +1061,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   document.addEventListener('click',function(e){
     if(!lb.hidden){if(e.target===lbImg)lb.classList.toggle('full');else if(e.target===lb||e.target.closest('.lb button'))closeLb();return}
     var z=e.target.closest&&e.target.closest('.zoomable,[data-zoom]');
-    if(z)openLb(z.getAttribute('data-zoom')||z.currentSrc||z.src,z.alt||'',z);
+    if(z)openLb(z.getAttribute('data-zoom')||z.getAttribute('data-full')||z.currentSrc||z.src,z.alt||'',z);
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
 
@@ -1069,6 +1072,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
     function sel(){var r=document.createRange();r.selectNodeContents(bt);var s=getSelection();s.removeAllRanges();s.addRange(r);done(false)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(bt.textContent).then(function(){done(true)},sel)}else sel();
   });
+
+  /* ---- warm the cache: fetch the pictures of the next pages while the reader is on this one ---- */
+  function warm(){
+    var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+    var seen={},list=[];
+    $$('.view img').forEach(function(i){var u=i.getAttribute('src');if(u&&!seen[u]&&!i.complete){seen[u]=1;list.push(u)}});
+    CASES.forEach(function(k){['','-quote'].forEach(function(q){var u='assets/cases/'+k[0]+q+'.webp';if(!seen[u]){seen[u]=1;list.push(u)}})});
+    var at=0;function next(){if(at>=list.length)return;var im=new Image();im.onload=im.onerror=next;im.decoding='async';im.src=list[at++]}
+    next();next();next();
+  }
+  if(document.readyState==='complete')setTimeout(warm,600);else window.addEventListener('load',function(){setTimeout(warm,600)});
 
   show();
 })();
